@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Fitness Tracker</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#89f7fe,#66a6ff);
+text-align:center;
+padding:30px;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:12px;
+width:750px;
+margin:auto;
+box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+}
+
+input{
+padding:8px;
+margin:6px;
+border-radius:5px;
+border:1px solid gray;
+}
+
+button{
+padding:10px 18px;
+background:#28a745;
+border:none;
+color:white;
+font-size:15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th{
+background:#66a6ff;
+color:white;
+padding:8px;
+}
+
+td{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>🏃 Fitness Tracker</h1>
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+<br>
+
+Name
+
+<br>
+
+<input type="text" name="name" required>
+
+<br><br>
+
+
+Steps
+
+<br>
+
+<input type="number" name="steps" list="stepslist">
+
+<datalist id="stepslist">
+
+<option value="2000">
+<option value="4000">
+<option value="6000">
+<option value="8000">
+<option value="10000">
+<option value="12000">
+
+</datalist>
+
+
+<br><br>
+
+Workout Hours
+
+<br>
+
+<input type="number" name="workout_hour" list="hourlist">
+
+<datalist id="hourlist">
+
+<option value="0">
+<option value="1">
+<option value="2">
+<option value="3">
+
+</datalist>
+
+
+<br><br>
+
+Workout Minutes
+
+<br>
+
+<input type="number" name="workout_min" list="minlist">
+
+<datalist id="minlist">
+
+<option value="5">
+<option value="10">
+<option value="15">
+<option value="20">
+<option value="30">
+
+</datalist>
+
+
+<br><br>
+
+Calories
+
+<br>
+
+<input type="number" name="calories" list="calorieslist">
+
+<datalist id="calorieslist">
+
+<option value="100">
+<option value="200">
+<option value="300">
+<option value="400">
+<option value="500">
+
+</datalist>
+
+
+<br><br>
+
+Daily Goal
+
+<br>
+
+<input type="number" name="goal" list="goallist">
+
+<datalist id="goallist">
+
+<option value="5000">
+<option value="8000">
+<option value="10000">
+<option value="12000">
+
+</datalist>
+
+
+<br><br>
+
+<button type="submit">Save Data</button>
+
+</form>
+
+
+<br>
+
+<h3>{{feedback}}</h3>
+
+<h3>{{goal_message}}</h3>
+
+
+<br>
+
+<h3>Total Steps : {{total_steps}}</h3>
+
+<h3>Total Calories : {{total_calories}}</h3>
+
+
+<br>
+
+
+<table>
+
+<tr>
+
+<th>Name</th>
+<th>Steps</th>
+<th>Workout</th>
+<th>Calories</th>
+<th>Date</th>
+
+</tr>
+
+
+{% for i in data %}
+
+<tr>
+
+<td>{{i.name}}</td>
+<td>{{i.steps}}</td>
+<td>{{i.workout_minutes}} min</td>
+<td>{{i.calories_burned}}</td>
+<td>{{i.date}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<br><br>
+
+<h2>📊 Steps Chart</h2>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+
+<script>
+
+var ctx=document.getElementById("chart");
+
+new Chart(ctx,{
+
+type:"line",
+
+data:{
+
+labels: {{dates|safe}},
+
+datasets:[{
+
+label:"Steps",
+
+data: {{steps_data|safe}},
+
+borderWidth:3
+
+}]
+
+}
+
+});
+
+</script>
+
+
+</body>
+
+</html>
